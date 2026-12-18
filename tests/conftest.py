@@ -44,7 +44,7 @@ def ecran(request):
 def ouvrir(site, navigateur, ecran):
     """Renvoie une fonction ouvrir(suffixe="") -> page chargée. Toute erreur JavaScript fait échouer le test."""
     largeur, hauteur = ECRANS[ecran]
-    contexte = navigateur.new_context(viewport={"width": largeur, "height": hauteur}, accept_downloads=True)
+    contexte = navigateur.new_context(viewport={"width": largeur, "height": hauteur}, accept_downloads=True, has_touch=(ecran == "telephone"))
     erreurs = []
 
     def _ouvrir(suffixe="", attente=800):

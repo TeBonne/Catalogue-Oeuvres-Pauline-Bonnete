@@ -89,8 +89,15 @@ async function vueFiche(id, origine) {
       <div class="carte colonne-photo">
         ${id ? `<a href="${esc(urlPhoto(o.photo_path))}" target="_blank" rel="noopener" title="Ouvrir la photo en grand"><img class="apercu" id="apercu" alt="Photo de l'œuvre" src="${esc(urlPhoto(o.photo_path))}"></a>`
              : `<img class="apercu" id="apercu" alt="Aperçu de la photo choisie" hidden>`}
-        <label class="zone-photo" for="photo" id="zone" style="margin-top:${id ? "12px" : "0"};min-height:${id ? "56px" : "160px"}">${id ? "Remplacer la photo" : `<span>Toucher ici pour prendre ou choisir une photo&nbsp;${req}</span>`}</label>
+        <div class="zone-photo choix-photo" id="zone" style="margin-top:${id ? "12px" : "0"}" tabindex="-1">
+          <span id="zone-texte">${id ? "Remplacer la photo" : `Photo de l'œuvre&nbsp;${req}`}</span>
+          <div class="choix-photo-actions">
+            <label class="btn large tactile-seulement" for="photo-appareil">${ICONES.appareil}Prendre une photo</label>
+            <label class="btn large" for="photo"><span class="tactile-seulement">${ICONES.image}Choisir dans la galerie</span><span class="souris-seulement">${ICONES.image}Choisir une photo</span></label>
+          </div>
+        </div>
         <input class="cache" id="photo" type="file" accept="image/*">
+        <input class="cache" id="photo-appareil" type="file" accept="image/*" capture="environment">
         <button class="btn large" type="button" id="recadrer" style="margin-top:10px" ${id ? "" : "hidden"}>${ICONES.recadrer}Recadrer la photo</button>
         <p class="aide" id="aide-recadrage" hidden>Recadrage appliqué. Enregistrez la fiche pour le conserver.</p>
         ${id && etat.admin ? `<button class="btn discret" type="button" id="en-accueil" style="margin:6px 0 0 -14px">Afficher sur l'écran de connexion</button>` : ""}
@@ -235,14 +242,18 @@ async function vueFiche(id, origine) {
 
   // ----- Photo principale : choix, recadrage, écran de connexion -----
   function brancherPhoto() {
-    $("#photo").addEventListener("change", (e) => {
-      fichier = e.target.files[0] || null; if (!fichier) return;
-      choisi = { nom: fichier.name, poids: fichier.size };
+    // Deux entrées (galerie ou appareil photo), un seul traitement
+    const surPhoto = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      fichier = f; choisi = { nom: fichier.name, poids: fichier.size };
       const img = $("#apercu"); img.src = URL.createObjectURL(fichier); img.hidden = false;
-      $("#zone").textContent = "Changer de photo"; $("#zone").style.minHeight = "56px"; $("#zone").style.marginTop = "12px";
+      $("#zone-texte").textContent = "Changer de photo"; $("#zone").style.marginTop = "12px";
       $("#zone").removeAttribute("aria-invalid");
       $("#recadrer").hidden = false; $("#aide-recadrage").hidden = true;
-    });
+      e.target.value = ""; // permet de reprendre la même photo après un changement d'avis
+    };
+    $("#photo").addEventListener("change", surPhoto);
+    $("#photo-appareil").addEventListener("change", surPhoto);
     if (id && etat.admin) $("#en-accueil").addEventListener("click", async (e) => {
       const b = e.currentTarget;
       const accord = await confirmer({

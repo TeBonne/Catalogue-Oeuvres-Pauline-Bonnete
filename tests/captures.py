@@ -28,7 +28,7 @@ def main():
     with sync_playwright() as p:
         nav = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--no-sandbox"])
         for nom, (l, h) in {"telephone": (390, 844), "ordinateur": (1280, 800)}.items():
-            page = nav.new_context(viewport={"width": l, "height": h}, reduced_motion="reduce").new_page()
+            page = nav.new_context(viewport={"width": l, "height": h}, reduced_motion="reduce", has_touch=(nom == "telephone")).new_page()
             erreurs = []; page.on("pageerror", lambda e: erreurs.append(str(e)))
             page.route("https://cdn.jsdelivr.net/npm/@supabase/**", lambda r: r.fulfill(status=200, content_type="application/javascript", body=FAUX))
             if not sys.argv[2:]:

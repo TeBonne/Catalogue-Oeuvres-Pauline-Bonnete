@@ -20,6 +20,7 @@ const app = document.getElementById("app");
 const LIEN_ARRIVEE = new URLSearchParams(location.hash.slice(1));
 let recuperation = LIEN_ARRIVEE.get("type") === "recovery";                     // arrivée par un lien « mot de passe oublié »
 let lienInvalide = !!(LIEN_ARRIVEE.get("error_code") || LIEN_ARRIVEE.get("error")); // lien expiré ou déjà utilisé
+if (matchMedia("(pointer: coarse)").matches) document.documentElement.classList.add("tactile"); // téléphone ou tablette : on propose l'appareil photo
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_CLE);
 // Tris proposés : [libellé, colonne, croissant]. Les fiches sans valeur (année, prix) passent toujours en fin de liste.
 const TRIS_VENTES = { "date-desc": "Date récente", "date-asc": "Date ancienne", "prix-desc": "Prix décroissant", "prix-asc": "Prix croissant", "titre-asc": "Titre A → Z" };

@@ -36,17 +36,19 @@ async function monterGalerie(o, rouvrir) {
               <button type="button" data-g="supprimer" aria-label="Supprimer la photo ${i + 1}" title="Supprimer cette photo">${ICONES.corbeille}</button>
             </div>
           </figure>`).join("")}
-        ${photos.length < MAX_PHOTOS_PLUS ? `<label class="galerie-ajout" for="photos-plus">${ICONES.plus}<span>Ajouter</span></label>` : ""}
+        ${photos.length < MAX_PHOTOS_PLUS ? `<label class="galerie-ajout tactile-seulement" for="photos-appareil">${ICONES.appareil}<span>Photo</span></label><label class="galerie-ajout" for="photos-plus">${ICONES.plus}<span class="tactile-seulement">Galerie</span><span class="souris-seulement">Ajouter</span></label>` : ""}
       </div>
       <input class="cache" id="photos-plus" type="file" accept="image/*" multiple>
+      <input class="cache" id="photos-appareil" type="file" accept="image/*" capture="environment">
       <div id="galerie-message" role="status">${message ? `<div class="message ${type}">${message}</div>` : ""}</div>
       <p class="aide">Détail, signature, dos, œuvre encadrée… L'étoile fait d'une photo la photo principale, celle du catalogue et du certificat.</p>`;
   };
   const occuper = (texteEnCours) => { etat.occupe = true; $("#galerie-message").innerHTML = `<div class="message info" aria-busy="true">${texteEnCours}</div>`; zone.querySelectorAll("button, label").forEach((b) => { b.style.pointerEvents = "none"; b.style.opacity = ".5"; }); };
 
-  zone.addEventListener("input", (e) => { if (e.target.id === "photos-plus") e.stopPropagation(); });
+  const entreePhotos = (el) => el.id === "photos-plus" || el.id === "photos-appareil";
+  zone.addEventListener("input", (e) => { if (entreePhotos(e.target)) e.stopPropagation(); });
   zone.addEventListener("change", async (e) => {
-    if (e.target.id !== "photos-plus") return;
+    if (!entreePhotos(e.target)) return;
     e.stopPropagation(); // la galerie s'enregistre seule : ne pas marquer la fiche comme modifiée
     const tous = [...e.target.files], place = MAX_PHOTOS_PLUS - photos.length, fichiers = tous.slice(0, place);
     if (!fichiers.length) return;

@@ -39,6 +39,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cache { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 ul.journal { padding-left: 18px; font-size: .88rem; color: var(--alerte); max-height: 200px; overflow: auto; }
 h1:focus { outline: none; }
+/* Ce qui n'a de sens que sur un appareil tactile (appareil photo), ou qu'à la souris */
+html:not(.tactile) .tactile-seulement { display: none !important; }
+html.tactile .souris-seulement { display: none !important; }
 [hidden] { display: none !important; }
 .entete { min-height: 48px; }
 .entete .gauche { display: flex; align-items: center; gap: 6px; min-width: 0; }

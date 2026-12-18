@@ -65,5 +65,11 @@ body.editeur-ouvert { overflow: hidden; }
 /* Fiche */
 .zone-photo { border-radius: 14px; border-color: #c9cdc4; transition: border-color .15s, background-color .15s, color .15s; }
 .zone-photo:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-pale); }
+.choix-photo { flex-direction: column; gap: 12px; cursor: default; min-height: 0; padding: 18px 16px; }
+.choix-photo:hover { border-color: var(--trait); color: var(--doux); background: #fff; }
+.choix-photo[aria-invalid="true"] { border-color: var(--alerte); }
+.choix-photo-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+.choix-photo-actions .btn { flex: 1 1 160px; max-width: 260px; cursor: pointer; }
+.choix-photo-actions .btn svg { width: 18px; height: 18px; margin-right: 6px; }
 .apercu { border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(23,28,38,.08), 0 14px 24px -16px rgba(23,28,38,.4); }
 .bloc-vente { border-radius: 14px; animation: deplie .28s var(--ressort) both; }

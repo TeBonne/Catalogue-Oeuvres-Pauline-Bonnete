@@ -23,6 +23,7 @@ function vueImport() {
       <p>Sélectionnez plusieurs photos : une fiche « À compléter » est créée par photo, avec le nom du fichier comme titre provisoire.</p>
       <p class="sous">Les photos sont compressées avant l'envoi ; les originaux restent sur l'appareil. Un fichier dont le nom a déjà été importé est ignoré, ce qui permet de reprendre un import interrompu. Gardez cette page ouverte pendant l'import.</p>
       <label class="zone-photo" for="lot" id="zone">Choisir les photos</label>
+      <p class="aide tactile-seulement">Pour photographier une œuvre avec l'appareil, passez par « Nouvelle œuvre » : l'import en lot sert aux photos déjà sur l'appareil.</p>
       <input class="cache" id="lot" type="file" accept="image/*" multiple>
       <div id="suivi" hidden style="margin-top:16px">
         <progress id="barre" value="0" max="1"></progress>

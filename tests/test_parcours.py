@@ -371,6 +371,22 @@ def test_photos_complementaires(ouvrir):
     assert not deborde(p)
 
 
+def test_prendre_une_photo(ouvrir, ecran):
+    p = ouvrir()
+    js(p, "vueFiche(null)"); p.wait_for_timeout(500)
+    tactile = ecran == "telephone"
+    assert p.evaluate("document.documentElement.classList.contains('tactile')") is tactile
+    assert p.locator('label[for="photo-appareil"]').is_visible() is tactile, "le bouton Appareil photo n'apparaît que sur un appareil tactile"
+    assert p.get_attribute("#photo-appareil", "capture") == "environment" and p.get_attribute("#photo", "capture") is None
+    assert p.locator('label[for="photo"]').inner_text().strip() == ("Choisir dans la galerie" if tactile else "Choisir une photo")
+    p.set_input_files("#photo-appareil", [{"name": "prise.png", "mimeType": "image/png", "buffer": PNG}]); p.wait_for_timeout(200)
+    assert p.locator("#apercu").is_visible() and p.locator("#zone-texte").inner_text() == "Changer de photo" and not p.locator("#recadrer").is_hidden()
+    js(p, "etat.modifie = false; vueFiche('o0')"); p.wait_for_timeout(600)
+    assert p.locator('label[for="photos-appareil"]').is_visible() is tactile
+    p.set_input_files("#photos-appareil", [{"name": "detail.png", "mimeType": "image/png", "buffer": PNG}]); p.wait_for_timeout(1000)
+    assert p.locator(".galerie figure").count() == 3 and p.evaluate("etat.modifie") is False
+
+
 def test_limite_de_photos(ouvrir):
     p = ouvrir()
     js(p, "vueFiche('o0')"); p.wait_for_timeout(700)
